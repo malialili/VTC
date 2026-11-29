@@ -217,8 +217,8 @@ Pour maintenir une cohérence visuelle :
 ## 📞 Support
 
 Pour toute question concernant les images :
-- Email : contact@vtc-bordeaux.fr
-- Téléphone : +33 7 63 62 87 84
+- Email : oukrid@hotmail.com
+- Téléphone : +33 6 58 07 09 36
 
 ---
 
