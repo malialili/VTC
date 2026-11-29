@@ -1,8 +1,8 @@
-// PERSONNALISATION : remplacez ces valeurs par les coordonnées réelles de votre activité.
 const VTC_CONFIG = {
-  phone: "", // Exemple : "+33612345678"
-  email: "", // Exemple : "contact@monvtc.fr"
-  whatsapp: "" // Exemple : "33612345678" (indicatif pays, sans + ni espaces)
+  phone: "+33658070936",
+  phoneDisplay: "06 58 07 09 36",
+  email: "oukrid@hotmail.com",
+  whatsapp: "33658070936"
 };
 
 const menuButton = document.querySelector(".menu-toggle");
@@ -19,6 +19,20 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
 }));
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+document.querySelectorAll("[data-phone]").forEach(el => {
+  el.href = "tel:" + VTC_CONFIG.phone;
+  if (el.dataset.phone === "text") el.textContent = VTC_CONFIG.phoneDisplay;
+});
+document.querySelectorAll("[data-email]").forEach(el => {
+  el.href = "mailto:" + VTC_CONFIG.email;
+  if (el.dataset.email === "text") el.textContent = VTC_CONFIG.email;
+});
+document.querySelectorAll("[data-whatsapp]").forEach(el => {
+  el.href = "https://wa.me/" + VTC_CONFIG.whatsapp;
+  el.target = "_blank";
+  el.rel = "noopener";
+});
 
 const form = document.getElementById("booking-form");
 const status = document.getElementById("form-status");
