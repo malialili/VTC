@@ -65,6 +65,47 @@ form.addEventListener("submit", event => {
   }
 });
 
+const SIM_RATES = {
+  uber: { base: 1.20, km: 1.20, min: 0.30, minFare: 6.00, label: "Uber · UberX" },
+  bolt: { base: 2.00, km: 1.35, min: 0.37, minFare: 5.90, label: "Bolt · Standard" }
+};
+
+const simKm = document.getElementById("sim-km");
+if (simKm) {
+  const simKmOut = document.getElementById("sim-km-out");
+  const simMin = document.getElementById("sim-min");
+  const eur = n => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+
+  function updateSim() {
+    const km = parseInt(simKm.value, 10);
+    const min = parseInt(simMin.value, 10) || 1;
+    simKmOut.textContent = km + " km";
+    for (const key of ["uber", "bolt"]) {
+      const r = SIM_RATES[key];
+      let price = r.base + km * r.km + min * r.min;
+      const capped = price < r.minFare;
+      price = Math.max(price, r.minFare);
+      document.getElementById("price-" + key).textContent = eur(price);
+      document.getElementById("detail-" + key).textContent =
+        km + " km · " + min + " min" + (capped ? " — tarif minimum appliqué" : "");
+    }
+  }
+
+  simKm.addEventListener("input", () => {
+    simMin.value = Math.max(1, Math.round(parseInt(simKm.value, 10) * 1.9));
+    updateSim();
+  });
+  simMin.addEventListener("input", updateSim);
+  document.querySelectorAll(".sim-presets button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      simKm.value = btn.dataset.km;
+      simMin.value = btn.dataset.min;
+      updateSim();
+    });
+  });
+  updateSim();
+}
+
 const floating = document.getElementById("floating-contact");
 if (VTC_CONFIG.whatsapp) {
   floating.href = "https://wa.me/" + VTC_CONFIG.whatsapp;
