@@ -31,9 +31,9 @@ vtc-site/
 
 #### Modifier les informations de contact
 Ouvrez `index.html` et recherchez/replacez :
-- Numéro de téléphone : `+33763628784`
-- Email : `contact@vtc-bordeaux.fr`
-- Lien WhatsApp : `https://wa.me/33763628784`
+- Numéro de téléphone : `+33658070936`
+- Email : `oukrid@hotmail.com`
+- Lien WhatsApp : `https://wa.me/33658070936`
 
 #### Personnaliser les tarifs
 Éditez `js/calculator.js` et modifiez l'objet `tarifData` pour refléter vos tarifs réels.
@@ -267,7 +267,7 @@ Le formulaire utilise actuellement une simulation. Pour le rendre fonctionnel :
 1. Créez un fichier `send-mail.php` :
 ```php
 <?php
-$to = "contact@vtc-bordeaux.fr";
+$to = "oukrid@hotmail.com";
 $subject = "Nouveau message du site VTC Bordeaux";
 $message = "Nom: " . $_POST['nom'] . "\n";
 $message .= "Email: " . $_POST['email'] . "\n";
@@ -359,8 +359,8 @@ git push
 ## 📞 Support
 
 Pour toute question ou problème :
-- Email : contact@vtc-bordeaux.fr
-- Téléphone : +33 7 63 62 87 84
+- Email : oukrid@hotmail.com
+- Téléphone : +33 6 58 07 09 36
 
 ## 📚 Ressources
 

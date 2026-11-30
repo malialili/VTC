@@ -190,9 +190,9 @@ npm run build
 ## 📞 Support
 
 Pour toute question ou problème, contactez :
-- Email : contact@vtc-bordeaux.fr
-- Téléphone : +33 7 63 62 87 84
-- WhatsApp : +33 7 63 62 87 84
+- Email : oukrid@hotmail.com
+- Téléphone : +33 6 58 07 09 36
+- WhatsApp : +33 6 58 07 09 36
 
 ## 📄 Licence
 
